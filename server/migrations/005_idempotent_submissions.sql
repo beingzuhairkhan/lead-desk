@@ -1,0 +1,10 @@
+CREATE TABLE lead_submissions (
+  submission_id TEXT PRIMARY KEY,
+  lead_id INTEGER NOT NULL REFERENCES leads(id)
+);
+
+INSERT OR IGNORE INTO lead_submissions (submission_id, lead_id)
+SELECT submission_id, MIN(id)
+FROM leads
+WHERE submission_id IS NOT NULL
+GROUP BY submission_id;
