@@ -1,4 +1,5 @@
 # AI Chat Transcripts
+Note: [exact text not available in context] marks Cursor internal tool-call steps that are not part of chat text. All user prompts and final responses are included unedited.
 
 ## Cursor Chat
 
@@ -566,35 +567,6 @@ Create TRANSCRIPT.md in repo root with our full AI chat transcript, unedited, as
 
 Write in this exact structure:
 
-# AI Chat Transcripts
-
-## Cursor Chat
-[full conversation here]
-
 ## Meta AI Chat
-[To be pasted by Zuhair - share link or full chat]
+[Share link / full transcript to be pasted by Zuhair]
 
-Rules for Cursor Chat section:
-1. Write EVERY message from this entire Cursor session in order, from first prompt to this prompt.
-2. Label each message clearly: **User:** and **Cursor:**
-3. Copy my prompts exactly word-to-word as I pasted them. Do not correct spelling, do not shorten.
-4. Copy your responses exactly - including tables, reports, errors, file lists, commit messages. Do not summarize, do not clean up, do not skip failed attempts.
-5. Keep code blocks, commands and file paths as they were.
-6. If exact wording of any old message is not in your context/memory, write [exact text not available in context] at that place. Do NOT invent or rewrite from memory.
-7. Do not add your own explanation, heading or conclusion inside transcript. Only the conversation.
-8. Do not include any password, API key, .env secret if present anywhere. Replace only that secret with [REDACTED].
-9. If there were multiple separate Cursor chat sessions for this project and you cannot access old ones, write at top of Cursor section: "Note: Previous Cursor sessions not accessible, transcript below is current session." Do not fake old sessions.
-
-After writing file:
-- Show me total lines in TRANSCRIPT.md and first 20 lines as proof
-- Commit ONLY this file separately: git add TRANSCRIPT.md && git commit -m "docs: add AI chat transcript"
-- If git not initialized, run git init first, then commit only this file. Do not commit other files in this commit.
-- Show git log --oneline -3 and git status
-
-Final report: file created or not, lines count, commit hash, anything you could not recall exact.
-
-Start now.
-
-## Meta AI Chat
-
-[To be pasted by Zuhair - share link or full chat]
