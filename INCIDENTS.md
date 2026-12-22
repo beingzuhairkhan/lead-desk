@@ -36,11 +36,11 @@
 
 **Root cause:** The route performed two queries per lead in addition to the list query. The pre-fix regression test observed 52 `SELECT` statements for 25 rows (including the authentication lookup).
 
-**Fix:** Fetch leads, owner names, and aggregated note counts in one row query. The request now uses two `SELECT`s total: one for authentication and one for the list.
+**Fix:** Fetch leads, owner names, and aggregated note counts in one row query. The request now uses two `SELECT`s total: one for authentication and one for the list. Added indexes for lead ordering and note grouping in migration `006_lead_list_indexes.sql`.
 
-**Files Changed:** `server/app.js`, `test/leads.test.js`.
+**Files Changed:** `server/app.js`, `server/migrations/006_lead_list_indexes.sql`, `test/leads.test.js`, `test/performance.test.js`.
 
-**Test + Proof:** `leads list makes one row query instead of per-lead queries` in `test/leads.test.js`. With the N+1 implementation temporarily restored, 25 owned leads caused 52 `SELECT`s and the test failed. Restored fix: test passed with 2 total `SELECT`s (one list query plus authentication).
+**Test + Proof:** `leads list makes one row query instead of per-lead queries` in `test/leads.test.js`. With the N+1 implementation temporarily restored, 25 owned leads caused 52 `SELECT`s and the test failed. Restored fix: test passed with 2 total `SELECT`s (one list query plus authentication). `lead list sort and note counts use supporting indexes` in `test/performance.test.js` failed before migration 006 because SQLite reported `SCAN leads USE TEMP B-TREE FOR ORDER BY`; after migration, the query plan uses the new indexes.
 
 ## 4. Managers seeing another team's leads
 
